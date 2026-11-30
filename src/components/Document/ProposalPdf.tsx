@@ -9,6 +9,7 @@ import type { MainFormState } from '../../core/hooks/useMainForm';
 import type { ProductsState } from '../../core/hooks/useProducts';
 import { formatter } from '../../core/utils/formatter';
 import FooterPdf from './FooterPdf';
+import RepresentativePdf from './RepresentativePdf';
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -142,30 +143,7 @@ export function ProposalPdf({
                         </View>
                     </View>
                     
-                    <View style={style.representative.container}>
-                        <View style={style.representative.data}>
-                            <Text style={style.representative.title}>Atenciosamente,</Text>
-
-                            <View style={{paddingTop: "7mm", borderBottom: `0.5mm solid ${COLORS.inkOnBody}`}}/>
-
-                            <Text style={{fontWeight: "bold"}}>{PROVIDER_INFO.representative.name}</Text>
-                            <Text style={{fontSize: 11, color: COLORS.inkMuted}}>{PROVIDER_INFO.representative.creaNumber}</Text>
-                            <Text style={{fontSize: 11, color: COLORS.inkMuted}}>{PROVIDER_INFO.representative.department}</Text>
-                        </View>
-
-                        <View style={style.representative.contact}>
-                            <Text style={style.representative.title}>Contato</Text>
-                            <View style={style.representative.item}>
-                                {PHONE}
-                                <Text>{PROVIDER_INFO.representative.tel.number} ({PROVIDER_INFO.representative.tel.operator})</Text>
-                            </View>
-
-                            <View style={style.representative.item}>
-                                {EMAIL}
-                                <Text>{PROVIDER_INFO.representative.email}</Text>
-                            </View>
-                        </View>
-                    </View>
+                    <RepresentativePdf/>
 
                     <Image src={bg} style={style.bgImage}/>
                 </View>
