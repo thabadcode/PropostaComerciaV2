@@ -1,4 +1,5 @@
 import { Document, Font, Page, Text, View, Image, Link} from '@react-pdf/renderer';
+import HeaderPdf from './HeaderPdf';
 import { COLORS, style } from './style';
 import { EMAIL, MAP_PIN, PHONE } from './icons';
 import logo from "../../assets/logo.png";
@@ -24,47 +25,7 @@ export function ProposalPdf({
     return (
         <Document>
              <Page size="A4" style={style.page}>
-                <View fixed style={style.header}>
-                    <Image
-                        src={logo}
-                        style={{height: "27mm", width: "40mm"}}
-                    />
-
-                    <View
-                        style={{width: "100mm", gap: "1mm"}}
-                    >
-                        <Text
-                            style={{fontSize: 18, fontWeight: "bold"}}
-                        >{PROVIDER_INFO.company.name}</Text>
-
-                        <Text
-                            style={{fontSize: 10, fontWeight: "bold", color: COLORS.colorBrand}}
-                        >{PROVIDER_INFO.company.slogan}</Text>
-
-                        <Text
-                            style={{fontSize: 10}}
-                        >CNPJ: {PROVIDER_INFO.company.cnpj} • I.E:{" "}
-                            {PROVIDER_INFO.company.ie}</Text>
-                    </View>
-
-                    <View
-                        style={{justifyContent: "center", alignItems: "flex-end"}}
-                    >
-                        <Text
-                            style={{fontSize: 12, fontWeight: "bold"}}
-                        >PROPOSTA COMERCIAL</Text>
-
-                        <Text
-                            style={{fontSize: 25, fontWeight: "bold", color: COLORS.colorBrand}}
-                        >{formatter.proposalNumber(mainForm.proposalNumber.value)}/
-                            {date.getFullYear()}</Text>
-
-                        <Text
-                            style={{fontSize: 7}}
-                        >{PROVIDER_INFO.company.address.city},{" "}
-                            {formatter.longDate(date)}</Text>
-                    </View>
-                </View>
+                <HeaderPdf mainForm={mainForm}/>
 
                 <View style={style.body}>
                     <View style={style.infoRow}>
