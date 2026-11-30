@@ -30,7 +30,7 @@ export function ProposalPdf({
                     />
 
                     <View
-                        style={{width: "100mm", gap: "2mm"}}
+                        style={{width: "100mm", gap: "1mm"}}
                     >
                         <Text
                             style={{fontSize: 18, fontWeight: "bold"}}
