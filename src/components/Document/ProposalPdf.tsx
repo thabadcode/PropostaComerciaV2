@@ -1,4 +1,4 @@
-import { Document, Font, Page, Text, View, StyleSheet, Image, Link, Svg, Path } from '@react-pdf/renderer';
+import { Document, Font, Page, Text, View, StyleSheet, Image, Link, Svg, Path, Rect } from '@react-pdf/renderer';
 import logo from "../../assets/logo.png";
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
@@ -149,7 +149,7 @@ export function ProposalPdf({
 
                     <Text style={{fontSize: 12}}>{PROVIDER_INFO.proposal.instruction}</Text>
 
-                    <View debug style={style.table.container}>
+                    <View style={style.table.container}>
                         <View style={style.table.header}>
                             <Text style={style.table.cell.colItem}>ITEM</Text>
                             <Text style={style.table.cell.colDescription}>DESCRIÇÃO</Text>
@@ -182,9 +182,32 @@ export function ProposalPdf({
                         </View>
                     </View>
                     
+                    <View style={style.representative.container}>
+                        <View style={style.representative.data}>
+                            <Text style={style.representative.title}>Atenciosamente,</Text>
 
+                            <View style={{paddingTop: "7mm", borderBottom: `0.5mm solid ${COLORS.inkOnBody}`}}/>
 
+                            <Text style={{fontWeight: "bold"}}>{PROVIDER_INFO.representative.name}</Text>
+                            <Text style={{fontSize: 11, color: COLORS.inkMuted}}>{PROVIDER_INFO.representative.creaNumber}</Text>
+                            <Text style={{fontSize: 11, color: COLORS.inkMuted}}>{PROVIDER_INFO.representative.department}</Text>
+                        </View>
 
+                        <View style={style.representative.contact}>
+                            <Text style={style.representative.title}>Contato</Text>
+                            <View style={style.representative.item}>
+                                {PHONE}
+                                <Text>{PROVIDER_INFO.representative.tel.number} ({PROVIDER_INFO.representative.tel.operator})</Text>
+                            </View>
+
+                            <View style={style.representative.item}>
+                                {EMAIL}
+                                <Text>{PROVIDER_INFO.representative.email}</Text>
+                            </View>
+                        </View>
+                    </View>
+
+                    <Image src={bg} style={style.bgImage}/>
                 </View>
 
                 <View fixed style={style.footer}>
@@ -219,6 +242,46 @@ const MAP_PIN = (
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
+        />
+    </Svg>
+);
+
+const PHONE_PATH =
+    'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384';
+
+const PHONE = (
+    <Svg width={15} height={15} viewBox="0 0 24 24">
+        <Path
+            d={PHONE_PATH}
+            fill="none"
+            stroke="#000000"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </Svg>
+);
+
+const EMAIL_PATH =
+    'm22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7';
+
+const EMAIL = (
+    <Svg width={15} height={15} viewBox="0 0 24 24">
+        <Path
+            d={EMAIL_PATH}
+            fill="none"
+            stroke="#000000"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+        <Path
+            d="M4 4 H20 Q22 4 22 6 V18 Q22 20 20 20 H4 Q2 20 2 18 V6 Q2 4 4 4 Z"
+            fill="none"
+            stroke="#000000"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
         />
     </Svg>
 );
@@ -338,7 +401,37 @@ const style = StyleSheet.create({
             backgroundColor: COLORS.colorBrand
         }
     },
-
+    representative: {
+        container: {
+            flexDirection: "row" as const,
+            justifyContent: "space-between" as const,
+            alignItems: "flex-end" as const,
+            color: COLORS.inkOnBody
+        },
+        title: {
+            fontSize: 11,
+            fontWeight: "bold",
+            color: COLORS.inkMuted
+        },
+        data: {
+            gap: "1mm",
+        },
+        contact : {
+            gap: "1mm",
+            alignItems: "flex-end" as const,
+        },
+        item: {
+            flexDirection: "row" as const,
+            alignItems: "center" as const,
+            gap: "1mm",
+            fontSize: 11
+        }
+    },
+    bgImage: {
+        paddingVertical: "1mm",
+        borderTop: `1mm solid ${COLORS.colorBrand}`,
+        borderBottom: `1mm solid ${COLORS.colorBrand}`
+    },
     footer: {
         paddingHorizontal: MARGIN,
         paddingVertical: "3mm",
