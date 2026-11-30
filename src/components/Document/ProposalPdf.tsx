@@ -1,8 +1,6 @@
-import { Document, Font, Page, Text, View, Image, Link} from '@react-pdf/renderer';
+import { Document, Font, Page, Text, View, Image} from '@react-pdf/renderer';
 import HeaderPdf from './HeaderPdf';
-import { COLORS, style } from './style';
-import { EMAIL, MAP_PIN, PHONE } from './icons';
-import logo from "../../assets/logo.png";
+import { style } from './style';
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
 import type { MainFormState } from '../../core/hooks/useMainForm';
@@ -10,6 +8,7 @@ import type { ProductsState } from '../../core/hooks/useProducts';
 import { formatter } from '../../core/utils/formatter';
 import FooterPdf from './FooterPdf';
 import RepresentativePdf from './RepresentativePdf';
+import ClientAndConditionsPdf from './ClientAndConditions';
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -27,86 +26,7 @@ export function ProposalPdf({
                 <HeaderPdf mainForm={mainForm}/>
 
                 <View style={style.body}>
-                    <View style={style.infoRow}>
-                        <View style={[style.infoCard, {width: "130mm"}]}>
-                            <Text
-                                style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                            >CLIENTE</Text>
-
-                            <Text style={{fontSize: 12,  fontWeight: "bold"}}>{mainForm.companyName.value}</Text>
-                            
-                            {mainForm.cnpj.value &&
-                                <View style={style.infoItem}>
-                                    <Text
-                                        style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                    >CNPJ.:</Text>
-
-                                    <Text style={{fontSize: 10}}>{formatter.cnpj(mainForm.cnpj.value)}</Text>
-                                </View>
-                            }
-
-                            {mainForm.representative.value &&
-                                <View style={style.infoItem}>
-                                    <Text
-                                        style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                    >A/C.:</Text>
-
-                                    <Text style={{fontSize: 10}}>{mainForm.representative.value}</Text>
-                                </View>
-                            }
-
-                            {mainForm.observations.value &&
-                                <View style={style.infoItem}>
-                                    <Text
-                                        style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                    >Obs.:</Text>
-
-                                    <Text style={{fontSize: 10}}>{mainForm.observations.value}</Text>
-                                </View>
-                            }
-
-                        </View>
-
-                        <View style={[style.infoCard, {width: "70mm"}]}>
-                            <Text
-                                style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                            >CONDIÇÕES DA PROPOSTA</Text>
-
-                            <View style={style.infoItem}>
-                                <Text
-                                    style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                >Data:</Text>
-
-                                <Text style={{fontSize: 10}}>{formatter.shortDate(date)}</Text>
-                            </View>
-
-                            <View style={style.infoItem}>
-                                <Text
-                                    style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                >Validade:</Text>
-
-                                <Text style={{fontSize: 10}}>{PROVIDER_INFO.proposal.validityDays} dias</Text>
-                            </View>
-
-                            <View style={style.infoItem}>
-                                <Text
-                                    style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                >Pagamento:</Text>
-
-                                <Text style={{fontSize: 10}}>{mainForm.paymentCondition.value}</Text>
-                            </View>
-
-                            {mainForm.showPS.value &&
-                                <View style={style.infoItem}>
-                                    <Text
-                                        style={{fontSize: 10, fontWeight: "bold", color: COLORS.inkMuted}}
-                                    >Ps:</Text>
-
-                                    <Text style={{fontSize: 10}}>Produto retirado "in loco"</Text>
-                                </View>
-                            }
-                        </View>
-                    </View>
+                    <ClientAndConditionsPdf mainForm={mainForm} date={date}/>
 
                     <Text style={{fontSize: 12}}>{PROVIDER_INFO.proposal.instruction}</Text>
 
