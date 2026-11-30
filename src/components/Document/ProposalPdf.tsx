@@ -149,6 +149,42 @@ export function ProposalPdf({
 
                     <Text style={{fontSize: 12}}>{PROVIDER_INFO.proposal.instruction}</Text>
 
+                    <View debug style={style.table.container}>
+                        <View style={style.table.header}>
+                            <Text style={style.table.cell.colItem}>ITEM</Text>
+                            <Text style={style.table.cell.colDescription}>DESCRIÇÃO</Text>
+                            <Text style={style.table.cell.colUnity}>UNID.</Text>
+                            <Text style={style.table.cell.colQuantity}>QUANT.</Text>
+                            <Text style={style.table.cell.colValueUnity}>VALOR UNIT.</Text>
+                            <Text style={style.table.cell.colSubtotal}>SUBTOTAL</Text>
+                        </View>
+                        
+                        {products.products.length === 0 ? (
+                            <Text style={[style.table.oddRow, {padding: "2mm", textAlign: "center"}]}>Nenhum item adicionado</Text>
+                        ): products.products.map((p, i) => (
+                            <View style={(i + 1) % 2 === 1 ? style.table.oddRow : style.table.evenRow}>
+                                <Text style={style.table.cell.colItem}>1.{i + 1}</Text>
+                                <Text style={style.table.cell.colDescription}>{products.getFormated(p)}</Text>
+                                <Text style={style.table.cell.colUnity}>{p.unit}</Text>
+                                <Text style={style.table.cell.colQuantity}>{formatter.quantity(p.quantity)}</Text>
+                                <Text style={style.table.cell.colValueUnity}>{formatter.money(p.price)}</Text>
+                                <Text style={style.table.cell.colSubtotal}>{formatter.money(products.getSubtotal(p))}</Text>
+                            </View>
+                        ))}
+
+                        <View style={style.table.total}>
+                            <Text
+                                style={{fontSize: 10}}
+                            >VALOR TOTAL DA PROPOSTA</Text>
+                            <Text 
+                                style={{fontSize: 13, fontWeight: "bold"}}
+                            >{formatter.money(products.getTotal())}</Text>
+                        </View>
+                    </View>
+                    
+
+
+
                 </View>
 
                 <View fixed style={style.footer}>
@@ -235,6 +271,72 @@ const style = StyleSheet.create({
         width: "100%",
         justifyContent: "space-between",
         flexDirection: "row"
+    },
+    table: {
+        container: { flex: 1 },
+        header: {
+            flexDirection: "row" as const,
+            alignItems: "center" as const,
+            fontSize: 10,
+            fontWeight: "bold",
+            color: COLORS.inkOnDark,
+            backgroundColor: COLORS.bgStrong
+        },
+        cell: {
+            colItem: {
+                width: "15mm",
+                padding: "2mm",
+                textAlign: 'center' as const
+            },
+            colDescription: {
+                flex: 1,
+                padding: "2mm",
+                textAlign: 'left' as const
+            },
+            colUnity: {
+                width: "15mm",
+                padding: "2mm",
+                textAlign: 'center' as const
+            },
+            colQuantity: {
+                width: "20mm",
+                padding: "2mm",
+                textAlign: 'right' as const
+            },
+            colValueUnity: {
+                width: "28mm",
+                padding: "2mm",
+                textAlign: 'right' as const
+            },
+            colSubtotal: {
+                width: "27mm",
+                padding: "2mm",
+                textAlign: 'right' as const
+            }
+        },
+        oddRow: {
+            flexDirection: "row" as const,
+            alignItems: "center" as const,
+            fontSize: 8,
+            backgroundColor: COLORS.bg,
+            borderBottom: `0.5mm solid ${COLORS.line}`
+        },
+        evenRow: {
+            flexDirection: "row" as const,
+            alignItems: "center" as const,
+            fontSize: 8,
+            backgroundColor: COLORS.bgStripe,
+            borderBottom: `0.5mm solid ${COLORS.line}`
+        },
+        total: {
+            marginTop: "3mm",
+            marginLeft: "auto",
+            flexDirection: "row" as const,
+            alignItems: "center" as const,
+            padding: "5mm",
+            gap: "3mm",
+            backgroundColor: COLORS.colorBrand
+        }
     },
 
     footer: {
