@@ -152,6 +152,22 @@ export function ProposalPdf({
     );
 }
 
+const PIN_PATH =
+  'M12 21s-6-5.355-6-10a6 6 0 0 1 12 0c0 4.645-6 10-6 10Zm0-7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z';
+
+const MAP_PIN = (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+        <Path
+        d={PIN_PATH}
+        fill="none"
+        stroke='#FFFFFF'
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        />
+    </Svg>
+);
+
 const MARGIN = "12mm";
 
 const COLORS = {
