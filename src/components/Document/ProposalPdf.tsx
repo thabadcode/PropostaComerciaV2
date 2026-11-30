@@ -20,19 +20,45 @@ export function ProposalPdf({
     return (
         <Document>
              <Page size="A4" style={style.page}>
-                <View style={style.header}>
+                <View fixed style={style.header}>
                     <Image
                         src={logo}
-                        style={{height: "27mm", width: "35mm"}}
+                        style={{height: "27mm", width: "40mm"}}
                     />
 
-                    <View>
-                        <Text>{PROVIDER_INFO.company.name}</Text>
-                        
+                    <View
+                        style={{width: "100mm", gap: "2mm"}}
+                    >
+                        <Text
+                            style={{fontSize: 18, fontWeight: "bold"}}
+                        >{PROVIDER_INFO.company.name}</Text>
+
+                        <Text
+                            style={{fontSize: 10, fontWeight: "bold", color: COLORS.colorBrand}}
+                        >{PROVIDER_INFO.company.slogan}</Text>
+
+                        <Text
+                            style={{fontSize: 10}}
+                        >CNPJ: {PROVIDER_INFO.company.cnpj} • I.E:{" "}
+                            {PROVIDER_INFO.company.ie}</Text>
                     </View>
 
-                    <View>
-                        <Text>PROPOSTA COMERCIAL</Text>
+                    <View
+                        style={{justifyContent: "center", alignItems: "flex-end"}}
+                    >
+                        <Text
+                            style={{fontSize: 12, fontWeight: "bold"}}
+                        >PROPOSTA COMERCIAL</Text>
+
+                        <Text
+                            style={{fontSize: 25, fontWeight: "bold", color: COLORS.colorBrand}}
+                        >{formatter.proposalNumber(mainForm.proposalNumber.value)}/
+                            {date.getFullYear()}</Text>
+
+                        <Text
+                            style={{fontSize: 7}}
+                        >{PROVIDER_INFO.company.address.city},{" "}
+                            {formatter.longDate(date)}</Text>
                     </View>
                 </View>
              </Page>
@@ -62,8 +88,15 @@ const style = StyleSheet.create({
         backgroundColor: COLORS.bgStrong,
         color: COLORS.inkOnDark,
         paddingHorizontal: MARGIN,
+        justifyContent: "center",
         flexDirection: "row",
         paddingVertical: "3mm",
+        gap: "5mm",
+        borderBottom: `1mm solid ${COLORS.colorBrand}`
+    },
+    body: {
+        margin: `5mm ${MARGIN}`,
+        flex: 1,
         gap: "5mm"
     }
 });
