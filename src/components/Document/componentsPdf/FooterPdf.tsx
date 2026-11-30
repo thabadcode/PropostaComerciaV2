@@ -1,8 +1,8 @@
 import { Link, View, Image } from '@react-pdf/renderer';
-import logo from "../../assets/logo.png";
-import { PROVIDER_INFO } from '../../core/constants/providerInfo';
-import { MAP_PIN } from './icons';
-import { style } from './style';
+import logo from "../../../assets/logo.png";
+import { PROVIDER_INFO } from '../../../core/constants/providerInfo';
+import { MAP_PIN } from '../icons';
+import { style } from '../style';
 
 export default function FooterPdf() {
     const address = PROVIDER_INFO.company.address;

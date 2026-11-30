@@ -1,7 +1,7 @@
 import { Text, View } from '@react-pdf/renderer';
-import { PROVIDER_INFO } from '../../core/constants/providerInfo';
-import { EMAIL, PHONE } from './icons';
-import { COLORS, style } from './style';
+import { PROVIDER_INFO } from '../../../core/constants/providerInfo';
+import { EMAIL, PHONE } from '../icons';
+import { COLORS, style } from '../style';
 
 export default function RepresentativePdf() {
     return (

@@ -1,9 +1,9 @@
 import { Document, Font, Page, Text, View, Image} from '@react-pdf/renderer';
-import ClientAndConditionsPdf from './ClientAndConditions';
-import HeaderPdf from './HeaderPdf';
-import FooterPdf from './FooterPdf';
-import RepresentativePdf from './RepresentativePdf';
-import TablePdf from './TablePdf';
+import ClientAndConditionsPdf from './componentsPdf/ClientAndConditions';
+import FooterPdf from './componentsPdf/FooterPdf';
+import HeaderPdf from './componentsPdf/HeaderPdf';
+import RepresentativePdf from './componentsPdf/RepresentativePdf';
+import TablePdf from './componentsPdf/TablePdf';
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
 import type { MainFormState } from '../../core/hooks/useMainForm';

@@ -1,9 +1,9 @@
 import { Text, View, Image } from '@react-pdf/renderer';
-import type { MainFormState } from '../../core/hooks/useMainForm';
-import logo from "../../assets/logo.png";
-import { PROVIDER_INFO } from '../../core/constants/providerInfo';
-import { formatter } from '../../core/utils/formatter';
-import { COLORS, style } from './style';
+import type { MainFormState } from '../../../core/hooks/useMainForm';
+import logo from "../../../assets/logo.png";
+import { PROVIDER_INFO } from '../../../core/constants/providerInfo';
+import { formatter } from '../../../core/utils/formatter';
+import { COLORS, style } from '../style';
 
 export default function HeaderPdf({
     mainForm, date}: {mainForm: MainFormState, date: Date

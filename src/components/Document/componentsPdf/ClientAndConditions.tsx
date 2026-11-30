@@ -1,8 +1,8 @@
 import { Text, View } from "@react-pdf/renderer";
-import type { MainFormState } from "../../core/hooks/useMainForm";
-import { PROVIDER_INFO } from "../../core/constants/providerInfo";
-import { formatter } from "../../core/utils/formatter";
-import { COLORS, style } from "./style";
+import type { MainFormState } from "../../../core/hooks/useMainForm";
+import { PROVIDER_INFO } from "../../../core/constants/providerInfo";
+import { formatter } from "../../../core/utils/formatter";
+import { COLORS, style } from "../style";
 
 export default function ClientAndConditionsPdf({
     mainForm, date}: {mainForm: MainFormState, date: Date

@@ -1,7 +1,7 @@
 import { Text, View } from "@react-pdf/renderer";
-import type { ProductsState } from "../../core/hooks/useProducts";
-import { formatter } from "../../core/utils/formatter";
-import { style } from "./style";
+import type { ProductsState } from "../../../core/hooks/useProducts";
+import { formatter } from "../../../core/utils/formatter";
+import { style } from "../style";
 
 export default function TablePdf({products}: {products: ProductsState}) {
     return (
