@@ -2,10 +2,21 @@ import { Document, Font, Page, Text, View, StyleSheet, Image } from '@react-pdf/
 import logo from "../../assets/logo.png";
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
+import type { MainFormState } from '../../core/hooks/useMainForm';
+import type { ProductsState } from '../../core/hooks/useProducts';
+import { formatter } from '../../core/utils/formatter';
+
 
 Font.registerHyphenationCallback((word) => [word]);
 
-export function ProposalPdf() {
+export function ProposalPdf({
+    mainForm,
+    products
+}: {
+    mainForm: MainFormState;
+    products: ProductsState;
+}) {
+    const date = formatter.parseDate(mainForm.date.value);
     return (
         <Document>
              <Page size="A4" style={style.page}>
