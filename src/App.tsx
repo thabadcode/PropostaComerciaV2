@@ -19,6 +19,8 @@ import { CircleCheck, Plus, RefreshCcw, Trash } from "lucide-react";
 import { Carousel } from "./components/ProductCard/ProductCard";
 import { useMediaQuery } from "./core/hooks/useMediaQuery";
 import { useReactToPrint } from "react-to-print";
+import { PDFViewer } from "@react-pdf/renderer";
+import { ProposalPdf } from "./components/Document/ProposalPdf";
 
 export default function App() {
   const [snapshot] = useState(loadSnapshot);
@@ -177,6 +179,10 @@ export default function App() {
               onDelete={deleteProduct}
             />
           )}
+
+          <PDFViewer style={{width: '100%', height: '1000px'}}>
+            <ProposalPdf mainForm={mainForm} products={products}/>
+          </PDFViewer>
 
           <Preview mainForm={mainForm} products={products} pdfRef={pdfRef}/>
         </div>
