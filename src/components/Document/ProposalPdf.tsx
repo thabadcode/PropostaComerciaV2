@@ -1,7 +1,9 @@
-import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
+import { Document, Font, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
 import logo from "../../assets/logo.png";
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
+
+Font.registerHyphenationCallback((word) => [word]);
 
 export function ProposalPdf() {
     return (
