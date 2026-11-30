@@ -163,7 +163,7 @@ export function ProposalPdf({
                         {products.products.length === 0 ? (
                             <Text style={[style.table.oddRow, {padding: "2mm", textAlign: "center"}]}>Nenhum item adicionado</Text>
                         ): products.products.map((p, i) => (
-                            <View style={(i + 1) % 2 === 1 ? style.table.oddRow : style.table.evenRow}>
+                            <View key={p.id} style={(i + 1) % 2 === 1 ? style.table.oddRow : style.table.evenRow}>
                                 <Text style={style.table.cell.colItem}>1.{i + 1}</Text>
                                 <Text style={style.table.cell.colDescription}>{products.getFormated(p)}</Text>
                                 <Text style={style.table.cell.colUnity}>{p.unit}</Text>
