@@ -19,9 +19,11 @@ import { CircleCheck, Plus, RefreshCcw, Trash } from "lucide-react";
 import { Carousel } from "./components/ProductCard/ProductCard";
 import { useMediaQuery } from "./core/hooks/useMediaQuery";
 import { useReactToPrint } from "react-to-print";
+import { generatePdf } from "./core/utils/generatePdf";
 
 export default function App() {
   const [snapshot] = useState(loadSnapshot);
+  const [disabledGeneratePDF, setDisableGeneratePDF] = useState(false);
 
   const isLargeScreen = useMediaQuery("(min-width: 901px)");
   const modal = useModal();
@@ -88,7 +90,7 @@ export default function App() {
     productForm.reset();
   };
 
-  const tryGeneratePdf = () => {
+  const tryGeneratePdf = async () => {
     if (!mainForm.isValid) {
       mainForm.touchAll();
       modal.showModal(
@@ -106,7 +108,10 @@ export default function App() {
       return;
     }
     
-    handlePrint();
+    setDisableGeneratePDF(true);
+    const result = await generatePdf(mainForm, products);
+    if (result === false) handlePrint();
+    setDisableGeneratePDF(false);
   };
 
   const moveBack = (index: number) => products.reorderProducts(index, -1);
@@ -135,6 +140,7 @@ export default function App() {
           )
         }}
         generatePDF={tryGeneratePdf}
+        disabledGeneratePDF={disabledGeneratePDF}
       />
 
       <Modal

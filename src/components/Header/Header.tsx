@@ -17,6 +17,7 @@ interface HeaderProps {
     exportJson: () => void;
     importJson: (e: React.ChangeEvent<HTMLInputElement>) => void;
     generatePDF: () => void;
+    disabledGeneratePDF: boolean;
 }
 
 export default function Header({
@@ -24,6 +25,7 @@ export default function Header({
     exportJson,
     importJson,
     generatePDF,
+    disabledGeneratePDF
 }: HeaderProps) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [showMenu, setShowMenu] = useState(false);
@@ -72,6 +74,7 @@ export default function Header({
                         icon={BrushCleaning}
                         text="Limpar tudo"
                         onClick={clearAll}
+                        disabled={disabledGeneratePDF}
                     />
                     <Button
                         icon={Download}
@@ -87,6 +90,7 @@ export default function Header({
                         icon={FileText}
                         text="Gerar PDF"
                         onClick={generatePDF}
+                        disabled={disabledGeneratePDF}
                     />
                 </div>
             </div>
