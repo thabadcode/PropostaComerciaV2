@@ -1,14 +1,14 @@
 import { Document, Font, Page, Text, View, Image} from '@react-pdf/renderer';
 import HeaderPdf from './HeaderPdf';
+import FooterPdf from './FooterPdf';
+import RepresentativePdf from './RepresentativePdf';
+import ClientAndConditionsPdf from './ClientAndConditions';
 import { style } from './style';
 import bg from "../../assets/bg_pdf.jpg";
 import { PROVIDER_INFO } from '../../core/constants/providerInfo';
 import type { MainFormState } from '../../core/hooks/useMainForm';
 import type { ProductsState } from '../../core/hooks/useProducts';
 import { formatter } from '../../core/utils/formatter';
-import FooterPdf from './FooterPdf';
-import RepresentativePdf from './RepresentativePdf';
-import ClientAndConditionsPdf from './ClientAndConditions';
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -23,7 +23,7 @@ export function ProposalPdf({
     return (
         <Document>
              <Page size="A4" style={style.page}>
-                <HeaderPdf mainForm={mainForm}/>
+                <HeaderPdf mainForm={mainForm} date={date}/>
 
                 <View style={style.body}>
                     <ClientAndConditionsPdf mainForm={mainForm} date={date}/>

@@ -5,8 +5,9 @@ import { PROVIDER_INFO } from '../../core/constants/providerInfo';
 import { formatter } from '../../core/utils/formatter';
 import { COLORS, style } from './style';
 
-export default function HeaderPdf({mainForm}: {mainForm: MainFormState}) {
-    const date = formatter.parseDate(mainForm.date.value);
+export default function HeaderPdf({
+    mainForm, date}: {mainForm: MainFormState, date: Date
+}) {
     return (
         <View fixed style={style.header}>
             <Image
