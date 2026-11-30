@@ -8,6 +8,7 @@ import { PROVIDER_INFO } from '../../core/constants/providerInfo';
 import type { MainFormState } from '../../core/hooks/useMainForm';
 import type { ProductsState } from '../../core/hooks/useProducts';
 import { formatter } from '../../core/utils/formatter';
+import FooterPdf from './FooterPdf';
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -19,9 +20,6 @@ export function ProposalPdf({
     products: ProductsState;
 }) {
     const date = formatter.parseDate(mainForm.date.value);
-    const address = PROVIDER_INFO.company.address;
-    const companyAddress = `${address.landmark} - ${address.street}, ${address.kilometer} - ${address.city} - ${address.state}`;
-    const companySite = PROVIDER_INFO.company.urlSite;
     return (
         <Document>
              <Page size="A4" style={style.page}>
@@ -172,21 +170,7 @@ export function ProposalPdf({
                     <Image src={bg} style={style.bgImage}/>
                 </View>
 
-                <View fixed style={style.footer}>
-                    <View style={{flexDirection: "row", alignItems: "center", gap: "2mm"}}>
-                        {MAP_PIN}
-                        <Link style={style.link} src={address.urlLocation}>{companyAddress}</Link>
-                    </View>
-                    
-                    <View style={{flexDirection: "row", alignItems: "center", gap: "2mm"}}>
-                        <Image
-                            src={logo}
-                            style={{height: "5mm", width: "7mm"}}
-                        />
-                        <Link style={style.link} src={`https://${companySite}/`}>{companySite}</Link>
-                    </View>
-                    
-                </View>
+                <FooterPdf/>
              </Page>
         </Document>
     );
