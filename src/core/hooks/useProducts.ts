@@ -33,7 +33,7 @@ export function useProducts(saved?: Product[]) {
         replaceAll: (products: Product[]) => setProducts(products),
         getFormated: (p: Product) => {
             let text = `${p.description} - ${p.freightType}`;
-            if (p.isClientCap) text += ` - CAP por conta do cliente - ${p.asphaltBinderContent}%`;
+            if (p.isClientCap) text += ` - CAP por conta do cliente - Teor ${p.asphaltBinderContent}%`;
             return text;
         },
         getSubtotal: (p: Product) => p.quantity * p.price,

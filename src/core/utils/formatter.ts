@@ -13,6 +13,22 @@ const moneyFormatter = new Intl.NumberFormat("pt-BR", {
 });
 
 export const formatter = {
+    parseDate: (value: string): Date => {
+        const [year, month, day] = value.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+
+        const isValid =
+            Number.isInteger(year) &&
+            Number.isInteger(month) &&
+            Number.isInteger(day) &&
+            !Number.isNaN(date.getTime()) &&
+            date.getFullYear() === year &&
+            date.getMonth() === month - 1 &&
+            date.getDate() === day;
+
+        if (!isValid) return new Date();
+        return date;
+    },
     longDate: (value: Date): string => 
         Number.isNaN(value.getTime()) ? "" : longDateFormatter.format(value),
     shortDate: (value: Date): string => 
