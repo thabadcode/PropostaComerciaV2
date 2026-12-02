@@ -1,13 +1,10 @@
 import { Text, View, Image } from '@react-pdf/renderer';
-import type { MainFormState } from '../../../core/hooks/useMainForm';
 import logo from "../../../assets/logo.png";
 import { PROVIDER_INFO } from '../../../core/constants/providerInfo';
 import { formatter } from '../../../core/utils/formatter';
 import { COLORS, style } from '../style';
 
-export default function HeaderPdf({
-    mainForm, date}: {mainForm: MainFormState, date: Date
-}) {
+export default function HeaderPdf({date}: {date: Date}) {
     return (
         <View fixed style={style.header}>
             <Image
@@ -38,11 +35,6 @@ export default function HeaderPdf({
                 <Text
                     style={{fontSize: 12, fontWeight: "bold"}}
                 >PROPOSTA COMERCIAL</Text>
-
-                <Text
-                    style={{fontSize: 25, fontWeight: "bold", color: COLORS.colorBrand}}
-                >{formatter.proposalNumber(mainForm.proposalNumber.value)}/
-                    {date.getFullYear()}</Text>
 
                 <Text
                     style={{fontSize: 7}}

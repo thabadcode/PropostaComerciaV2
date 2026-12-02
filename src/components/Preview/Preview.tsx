@@ -73,10 +73,7 @@ export function Preview({
                         style={panZoom.pdfStyle}
                         className={pdf.Document}
                     >
-                        <Page
-                            proposalNumber={mainForm.proposalNumber.value}
-                            date={date}
-                        >
+                        <Page date={date}>
                             <InfoRow date={date} mainForm={mainForm} />
 
                             <Table mainForm={mainForm} products={products} />
@@ -91,30 +88,22 @@ export function Preview({
 }
 
 function Page({
-    proposalNumber,
     date,
     children,
 }: {
-    proposalNumber: string;
     date: Date;
     children: React.ReactNode;
 }) {
     return (
         <div className={pdf.Page}>
-            <Header proposalNumber={proposalNumber} date={date} />
+            <Header date={date} />
             <div className={pdf.Body}>{children}</div>
             <Footer />
         </div>
     );
 }
 
-function Header({
-    proposalNumber,
-    date,
-}: {
-    proposalNumber: string;
-    date: Date;
-}) {
+function Header({date}: {date: Date}) {
     return (
         <div className={pdf.Header}>
             <img
@@ -136,10 +125,6 @@ function Header({
             </div>
             <div className={pdf.ProposalHeading}>
                 <h3 className={pdf.ProposalLabel}>PROPOSTA COMERCIAL</h3>
-                <b className={pdf.ProposalNumber}>
-                    {formatter.proposalNumber(proposalNumber)}/
-                    {date.getFullYear()}
-                </b>
                 <span className={pdf.ProposalPlace}>
                     {PROVIDER_INFO.company.address.city},{" "}
                     {formatter.longDate(date)}

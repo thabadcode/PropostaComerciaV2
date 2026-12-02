@@ -75,11 +75,6 @@
 
 .ProposalLabel { font-size: 12.5pt; }
 
-.ProposalNumber {
-    font-size: 25pt;
-    color: var(--pdf-accent);
-}
-
 .ProposalPlace { font-size: 8pt; }
 
 .Body {

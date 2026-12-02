@@ -45,36 +45,23 @@ export default function MainForm(
 
     return (
         <Card id="forms" icon={Info} title="Informações gerais">
-            <FormRow>
-                <Input
-                    label="Data"
-                    type="date"
-                    value={form.date.value}
-                    onChange={(e) => form.date.setValue(e.target.value)}
-                    onBlur={form.date.onBlur}
-                    onFocus={form.date.onFocus}
-                    isValid={!form.date.showError}
-                    supportingText={form.date.errorMsg ?? ""}
-                    action={
-                        <Button
-                            icon={CalendarCheck}
-                            text="Hoje"
-                            onClick={setToday}
-                        />
-                    }
-                />
-
-                <Input
-                    label="Número da Proposta"
-                    inputMode="numeric"
-                    value={form.proposalNumber.value}
-                    onChange={(e) => form.proposalNumber.setValue(e.target.value)}
-                    onBlur={form.proposalNumber.onBlur}
-                    onFocus={form.proposalNumber.onFocus}
-                    isValid={!form.proposalNumber.showError}
-                    supportingText={form.proposalNumber.errorMsg ?? ""}
-                />
-            </FormRow>
+            <Input
+                label="Data"
+                type="date"
+                value={form.date.value}
+                onChange={(e) => form.date.setValue(e.target.value)}
+                onBlur={form.date.onBlur}
+                onFocus={form.date.onFocus}
+                isValid={!form.date.showError}
+                supportingText={form.date.errorMsg ?? ""}
+                action={
+                    <Button
+                        icon={CalendarCheck}
+                        text="Hoje"
+                        onClick={setToday}
+                    />
+                }
+            />
 
             <Input
                 label="Pesquisar pelo CNPJ (opcional)"
