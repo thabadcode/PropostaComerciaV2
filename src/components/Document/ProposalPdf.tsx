@@ -24,7 +24,7 @@ export function ProposalPdf({
     return (
         <Document>
              <Page size="A4" style={style.page}>
-                <HeaderPdf mainForm={mainForm} date={date}/>
+                <HeaderPdf date={date}/>
 
                 <View style={style.body}>
                     <ClientAndConditionsPdf mainForm={mainForm} date={date}/>
